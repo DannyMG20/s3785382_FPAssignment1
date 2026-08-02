@@ -2,6 +2,10 @@ package s3785382_FPAssignment1;
 
 import java.util.Scanner;
 
+
+/**
+ * The Timetable class provides he functionality needed to enroll, withdraw and view courses.
+ */
 public class Timetable {
 	private String name;
 	private static String banner = new String(new char[75]).replace('\u0000', '-');
@@ -14,8 +18,10 @@ public class Timetable {
 		return this.name;
 	}
 	
-	
-	
+
+	/**
+	 * The method to operate the timetable
+	 */
     public void run() {
     	boolean exit = false;
     	do {
