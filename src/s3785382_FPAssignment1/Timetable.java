@@ -40,7 +40,7 @@ public class Timetable {
 			
 			switch (input) {
 				case '1':
-					this.search();
+					this.enroll();
 					break;
 				case '2':
 					this.show();
@@ -82,9 +82,13 @@ public class Timetable {
     /**
      * The method to search and enroll.
      */
-    public void search() {
+    public void enroll() {
     	System.out.println("Please provide a brand: ");
+    	// Read user input
     	System.out.println(banner + "\n> Select from matching list\n" + banner);
+    	// Course.showList(keyword);
+    	System.out.print("Please select: ");
+    	// Execute Course.enroll(course);
 
     }
     
@@ -93,6 +97,7 @@ public class Timetable {
      */
     public void show() {
     	System.out.println(banner + "\nYou have enrolled into the following course(s):\n" + banner);
+    	// Execute Course.showEnrolled();
     }
     
     /**
@@ -100,6 +105,9 @@ public class Timetable {
      */
     public void withdraw() {
     	System.out.println(banner + "\nPlease choose a course to withdraw:\n" + banner);
+    	// Execute Course.showEnrolled();
+    	System.out.print("Please select: ");
+    	// Execute Course.withdraw(course);
     }
 	
 	
