@@ -2,8 +2,7 @@ package s3785382_FPAssignment1;
 
 import java.io.FileReader;
 
-public class CourseMGMT {
-	private String courseFile = "resources/course-1.csv";
+public class CourseManager {
 	
 	
 	public void showEnrolled() {
