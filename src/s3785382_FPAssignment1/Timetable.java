@@ -1,5 +1,6 @@
 package s3785382_FPAssignment1;
 
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -8,10 +9,13 @@ import java.util.Scanner;
  */
 public class Timetable {
 	private String name;
+	private CourseManager courseManager;
 	private static String banner = new String(new char[75]).replace('\u0000', '-');
 	
 	public Timetable(String name) {
 		this.name = name;
+		// Initialise the manager and load courses from CSV
+		this.courseManager = new CourseManager("resources/course-1.csv");
 	}
 	
 	public String getName() {
@@ -24,6 +28,7 @@ public class Timetable {
 	 */
     public void run() {
     	boolean exit = false;
+    	Scanner sc = new Scanner(System.in);
     	do {
 			printMenu(this.getName());
 			
@@ -40,13 +45,13 @@ public class Timetable {
 			
 			switch (input) {
 				case '1':
-					this.enroll();
+					this.enroll(sc);
 					break;
 				case '2':
 					this.show();
 					break;
 				case '3':
-					this.withdraw();
+					//this.withdraw(sc);
 					break;
 				case '4':
 					exit = true;
@@ -56,6 +61,7 @@ public class Timetable {
 					break;
 			}
 		} while (!exit);
+    	sc.close();
     }
     
 	/**
@@ -82,14 +88,39 @@ public class Timetable {
     /**
      * The method to search and enroll.
      */
-    public void enroll() {
+    public void enroll(Scanner sc) {
     	System.out.println("Please provide a brand: ");
-    	// Read user input
-    	System.out.println(banner + "\n> Select from matching list\n" + banner);
-    	// Course.showList(keyword);
+    	String keyword = sc.nextLine();
+    	
+    	List<Course> matches = courseManager.searchCourses(keyword);
+    	
+    	if (matches.isEmpty()) {
+    		System.out.println("No courses found matching that keyword.");
+    		return;
+    	}
+    	
+    	System.out.println(banner + "\n Select from matching list\n" + banner);
+    	for (int i = 0; i < matches.size(); i++) {
+    		System.out.println((i + 1) + ") " + matches.get(i).getCourseName());
+    	}
+    	System.out.println((matches.size() + 1) + ") Go to main menu");
     	System.out.print("Please select: ");
-    	// Execute Course.enroll(course);
-
+    	
+    	int choice;
+    	try {
+    		choice = Integer.parseInt(sc.nextLine());
+    	} catch (NumberFormatException e) {
+    		System.out.println("Invalid selection.");
+    		return;
+    	}
+    	
+    	if (choice > 0 && choice <= matches.size()) {
+    		Course selectedCourse = matches.get(choice - 1);
+    		boolean success = courseManager.enrolCourse(selectedCourse);
+    		if (success) {
+    			System.out.println("You have enrolled in the course " + selectedCourse.getCourseName() + "!");
+    		}
+    	}
     }
     
     /**

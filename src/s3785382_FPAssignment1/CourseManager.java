@@ -8,11 +8,11 @@ import java.util.List;
 
 public class CourseManager {
 	private List<Course> availableCourses;
-	private List<Course> enrolledCourses;
+	private List<Course> enroledCourses;
 	
 	public CourseManager(String csvFilePath) {
 		availableCourses = new ArrayList<>();
-		enrolledCourses = new ArrayList<>();
+		enroledCourses = new ArrayList<>();
 		loadCoursesFromCSV(csvFilePath);
 	}
 	
@@ -63,12 +63,48 @@ public class CourseManager {
 		return matches;
 	}
 	
-	public void enroll() {
-		
-	}
+	public boolean enrolCourse(Course course) {
+        // 1. Prevent duplicate enrolment
+        if (enroledCourses.contains(course)) {
+            System.out.println("You are already enroled in this course.");
+            return false;
+        }
+
+        // 2. Check capacity for Face-to-Face courses
+        if (course.getDeliveryMode() == Course.DeliveryMode.FACE_TO_FACE) {
+            if (course.getCurrentEnrolments() >= course.getCapacity()) {
+                System.out.println("Sorry. This course has reached its maximum capacity.");
+                return false;
+            }
+        }
+
+        // 3. Check time overlap with already enroled courses
+        for (Course enroled : enroledCourses) {
+            if (enroled.getDayOfLecture().equalsIgnoreCase(course.getDayOfLecture())) {
+                double start1 = enroled.getTimeOfLecture();
+                double end1 = start1 + enroled.getDurationHour();
+                double start2 = course.getTimeOfLecture();
+                double end2 = start2 + course.getDurationHour();
+
+                // Check overlap condition
+                if (Math.max(start1, start2) < Math.min(end1, end2)) {
+                    System.out.println("You cannot enrol in " + course.getCourseName() + 
+                                       " because it conflicts with " + enroled.getCourseName() + ".");
+                    return false;
+                }
+            }
+        }
+
+        // If all checks pass, add to list
+        enroledCourses.add(course);
+        course.setCurrentEnrolments(course.getCurrentEnrolments() + 1);
+        return true;
+    }
 	
-	public List<Course> getEnrolledCourses() {
-		return enrolledCourses;
+	
+	
+	public List<Course> getenroledCourses() {
+		return enroledCourses;
 	}
 	
 	public void withdraw() {
