@@ -5,8 +5,14 @@ import java.util.Scanner;
 
 
 /**
- * The Timetable class provides he functionality needed to enroll, withdraw and view courses.
+ * The Timetable class provides he functionality needed to enroll,
+ * withdraw and view courses.
+ * 
+ * @author Danial Gibson
+ * @version 1.0
  */
+
+
 public class Timetable {
 	private String name;
 	private CourseManager courseManager;
@@ -22,7 +28,6 @@ public class Timetable {
 		return this.name;
 	}
 	
-
 	/**
 	 * The method to operate the timetable
 	 */
@@ -32,26 +37,26 @@ public class Timetable {
     	do {
 			printMenu(this.getName());
 			
-			String stringInput = readUserInput();
+			String choice = sc.nextLine();
 			
 			// Check the user input and continue with the next iteration
 			// if no input is provided
-			if (stringInput.isEmpty()) {
+			if (choice.isEmpty()) {
 				System.out.println("Please select a valid menu option.");
 				continue;
 			}
 
-			char input = stringInput.charAt(0);
+			char charChoice = choice.charAt(0);
 			
-			switch (input) {
+			switch (charChoice) {
 				case '1':
 					this.enroll(sc);
 					break;
 				case '2':
-					this.show();
+					this.showEnrolled();
 					break;
 				case '3':
-					//this.withdraw(sc);
+					this.withdraw(sc);
 					break;
 				case '4':
 					exit = true;
@@ -61,13 +66,12 @@ public class Timetable {
 					break;
 			}
 		} while (!exit);
-    	sc.close();
     }
     
 	/**
-     * The utility method to print menu options.
+     * The method to print menu options.
      */
-	public static void printMenu(String name){
+	public static void printMenu(String name) {
 		System.out.println("\n" + "Welcome to " + name + "!");
 		System.out.println(banner + "\n> Select from main menu\n" + banner);
 		System.out.printf("   %s%n", "1) Search by keyword to enroll");
@@ -76,20 +80,12 @@ public class Timetable {
 		System.out.printf("   %s%n", "4) Exit");
 		System.out.print("Please select: ");
 	}
-	
-	/**
-     * The utility method to read user input.
-     */
-    public static String readUserInput() {
-	    Scanner sc = new Scanner(System.in);
-	    return sc.nextLine();
-	}
     
     /**
      * The method to search and enroll.
      */
     public void enroll(Scanner sc) {
-    	System.out.println("Please provide a brand: ");
+    	System.out.print("Please enter search keyword: ");
     	String keyword = sc.nextLine();
     	
     	List<Course> matches = courseManager.searchCourses(keyword);
@@ -126,21 +122,49 @@ public class Timetable {
     /**
      * The method to show enrolled courses.
      */
-    public void show() {
+    public void showEnrolled() {
     	System.out.println(banner + "\nYou have enrolled into the following course(s):\n" + banner);
-    	// Execute Course.showEnrolled();
+    	courseManager.showEnrolledCourses();
     }
     
     /**
      * The method to withdraw from a course
      */
-    public void withdraw() {
+    public void withdraw(Scanner sc) {
     	System.out.println(banner + "\nPlease choose a course to withdraw:\n" + banner);
-    	// Execute Course.showEnrolled();
+    	
+    	List<Course> enrolled = courseManager.getenrolledCourses();
+    	
+    	if (enrolled.isEmpty()) {
+    		System.out.println("You don't have any courses enrolled to withdraw from.");
+    		return;
+    	}
+    	
+    	// Display formatted list of enrolled courses
+    	courseManager.showEnrolledCourses();
     	System.out.print("Please select: ");
-    	// Execute Course.withdraw(course);
+    	
+    	int choice;
+    	try {
+    		choice = Integer.parseInt(sc.nextLine());
+    	} catch (NumberFormatException e) {
+    		System.out.println("Invalid selection. Please enter a valid number.");
+    		return;
+    	}
+    	
+    	if (choice > 0 && choice <= enrolled.size()) {
+    		Course selectedCourse = enrolled.get(choice - 1);
+    		boolean success = courseManager.withdrawCourse(selectedCourse);
+    		
+    		if (success) {
+    			System.out.println("You have withdrawn from " + selectedCourse.getCourseName() + "!");
+    		} else {
+    			System.out.println("Invalid choice selection.");
+    		}
+    	}
     }
-	
-	
-
+    
+    
+    
+    
 }
