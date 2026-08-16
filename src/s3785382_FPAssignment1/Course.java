@@ -1,8 +1,20 @@
 package s3785382_FPAssignment1;
-import java.time.LocalDate;
 
+import java.time.LocalTime;
+import java.time.Duration;
+
+
+/**
+ * This abstract class contains common attributes, constructors, and eligibility rules for different Courses
+ * 
+ * @author Danial Gibson
+ * @version 1.0
+ */
 public abstract class Course {
 	
+	/**
+	 * Enumeration defining the 2 delivery modes
+	 */
 	public enum DeliveryMode {
 		FACE_TO_FACE,
 		ONLINE
@@ -12,13 +24,24 @@ public abstract class Course {
 	private String year;
 	private DeliveryMode deliveryMode;
 	private String dayOfLecture;
-	private double timeOfLecture;
-	private int durationHour;
+	private LocalTime timeOfLecture;
+	private Duration durationHour;
 	private int capacity;
 	private int currentEnrolments;
 	
-	// Constructor
-	public Course(String courseName, String year, DeliveryMode deilveryMode, String dayOfLecture, double timeOfLecture, int durationHour, int capacity, int currentEnrolments) {
+	/**
+	 * Constructs a Course instance with the specified core details.
+	 * 
+	 * @param courseName			The name of the course
+	 * @param year					The academic year
+	 * @param deliveryMode			The mode of delivery (Face-to-face or Online)
+	 * @param dayOfLecture			The scheduled day for the lecture
+	 * @param timeOfLecture			The start time of the lecture (expressed as a decimal in the program)
+	 * @param durationHour			The duration of the lecture in hours (expressed as a decimal in the program)
+	 * @param capacity				The maximum capacity (or -1 for online)
+	 * @param currentEnrolments		The current number of enrolled students
+	 */
+	public Course(String courseName, String year, DeliveryMode deliveryMode, String dayOfLecture, LocalTime timeOfLecture, Duration durationHour, int capacity, int currentEnrolments) {
 		this.courseName = courseName;
 		this.year = year;
         this.deliveryMode = deliveryMode;
@@ -66,8 +89,8 @@ public abstract class Course {
     public String getYear() { return year; }
     public DeliveryMode getDeliveryMode() { return deliveryMode; }
     public String getDayOfLecture() { return dayOfLecture; }
-    public double getTimeOfLecture() { return timeOfLecture; }
-    public int getDurationHour() { return durationHour; }
+    public LocalTime getTimeOfLecture() { return timeOfLecture; }
+    public Duration getDurationHour() { return durationHour; }
     public int getCapacity() { return capacity; }
     public int getCurrentEnrolments() { return currentEnrolments; }
 
@@ -86,10 +109,10 @@ public abstract class Course {
 	public void setDayOfLecture(String dayOfLecture) {
 		this.dayOfLecture = dayOfLecture;
 	}
-	public void setTimeOfLecture(double timeOfLecture) {
+	public void setTimeOfLecture(LocalTime timeOfLecture) {
 		this.timeOfLecture = timeOfLecture;
 	}
-	public void setDurationHour(int durationHour) {
+	public void setDurationHour(Duration durationHour) {
 		this.durationHour = durationHour;
 	}
 	public void setCapacity(int capacity) {
